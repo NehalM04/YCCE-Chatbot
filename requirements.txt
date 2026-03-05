@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pgvector
+requests
+beautifulsoup4
+pdfplumber
+sentence-transformers
+python-dotenv
+numpy
