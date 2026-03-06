@@ -580,12 +580,21 @@
           body: JSON.stringify({ question: query })
         });
 
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.answer || `Server responded with ${response.status}`);
+        }
+
         const data = await response.json();
         typingDiv.remove();
         appendMessage('bot', data.answer, data.sources);
       } catch (error) {
         typingDiv.remove();
-        appendMessage('bot', "⚠️ **System Communication Error**: Unable to reach the knowledge vector server. Please ensure the backend is active on port 8000.");
+        let errorMsg = error.message;
+        if (errorMsg.includes('Failed to fetch')) {
+          errorMsg = "Unable to connect to the backend server. Please verify that the FastAPI service is running on **localhost:8000**.";
+        }
+        appendMessage('bot', `⚠️ **System Error**: ${errorMsg}`);
       }
 
       sendBtn.disabled = false;

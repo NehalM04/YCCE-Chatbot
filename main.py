@@ -68,12 +68,16 @@ Question: {request.question}
 
 Answer:"""
 
-    response = groq_client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=600,
-        temperature=0.2,
-    )
-
-    answer = response.choices[0].message.content.strip()
-    return {"answer": answer, "sources": sources}
+    try:
+        response = groq_client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=600,
+            temperature=0.2,
+        )
+        answer = response.choices[0].message.content.strip()
+        return {"answer": answer, "sources": sources}
+    except Exception as e:
+        import logging
+        logging.error(f"Groq API Error: {e}")
+        return {"answer": f"⚠️ **AI Service Error**: {str(e)}", "sources": sources}
