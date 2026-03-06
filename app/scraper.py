@@ -7,7 +7,7 @@ def clean_text(text: str) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
-def chunk_text(text: str, words_per_chunk: int = 600) -> list[str]:
+def chunk_text(text: str, words_per_chunk: int = 150) -> list[str]:
     words = text.split()
     chunks = []
     for i in range(0, len(words), words_per_chunk):
@@ -18,10 +18,18 @@ def extract_tables(soup: BeautifulSoup) -> list[str]:
     texts = []
     for table in soup.find_all("table"):
         rows = []
+        is_first_row = True
         for tr in table.find_all("tr"):
             cols = [clean_text(td.get_text(separator=" ")) for td in tr.find_all(["td", "th"])]
             if cols:
-                rows.append(" | ".join(cols))
+                # build markdown row
+                row_str = "| " + " | ".join(cols) + " |"
+                rows.append(row_str)
+                # add markdown separator after header
+                if is_first_row:
+                    sep_str = "| " + " | ".join(["---"] * len(cols)) + " |"
+                    rows.append(sep_str)
+                    is_first_row = False
         if rows:
             texts.append("\n".join(rows))
     return texts

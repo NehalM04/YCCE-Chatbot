@@ -4,7 +4,7 @@ services:
     container_name: pgvector-db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: root
       POSTGRES_DB: chatbot
     ports:
       - "5432:5432"

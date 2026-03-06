@@ -18,7 +18,16 @@ def parse_fee_pdf(url: str) -> list[dict]:
                 texts.append(clean_text(txt))
             try:
                 for table in page.extract_tables():
-                    rows = [" | ".join([cell or "" for cell in r]) for r in table]
+                    rows = []
+                    is_first_row = True
+                    for r in table:
+                        cols = [cell.replace("\n", " ").strip() if cell else "" for cell in r]
+                        row_str = "| " + " | ".join(cols) + " |"
+                        rows.append(row_str)
+                        if is_first_row:
+                            sep_str = "| " + " | ".join(["---"] * len(cols)) + " |"
+                            rows.append(sep_str)
+                            is_first_row = False
                     texts.append("\n".join(rows))
             except Exception:
                 pass
