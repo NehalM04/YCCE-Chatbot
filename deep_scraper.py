@@ -35,6 +35,10 @@ ADDITIONAL_INFO_SEEDS = {
     "Event Details":   "https://ycce.edu/iro-events/",
 }
 
+MANUAL_DOC_PATHS = [
+    ("Computer Technology Info", "data/comp_tech_department_info.txt"),
+]
+
 FEE_PDF_URL = "https://ycce.edu/wp-content/uploads/2025/12/FRA-Fee-Structure-2025-26.pdf"
 
 BASE_DOMAIN = "ycce.edu"
@@ -223,6 +227,29 @@ def parse_pdf(url: str, department: str) -> list[dict]:
 
     return docs
 
+
+# ─── Local File Parser ──────────────────────────────────────────────────────────
+
+def parse_local_file(file_path: str, department: str) -> list[dict]:
+    import os
+    if not os.path.exists(file_path):
+        logger.warning("Local file not found: {}", file_path)
+        return []
+    
+    logger.info("Parsing local file: {}", file_path)
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            text = f.read()
+            if text.strip():
+                docs = chunk_text(text, f"file://{file_path}", department)
+                logger.info("  → {} chunks extracted from local file", len(docs))
+                return docs
+    except Exception as e:
+        logger.error("Failed to parse local file {}: {}", file_path, e)
+    
+    return []
+
+
 # ─── Department crawler ───────────────────────────────────────────────────────
 
 def crawl_department(seed_url: str, department: str) -> list[dict]:
@@ -318,7 +345,15 @@ def scrape_all() -> list[dict]:
         except Exception as e:
             logger.error("Failed scraping info page {}: {}", info_name, e)
 
-    # 4. Parse fee PDF
+    # 4. Parse manual documents
+    for dept_name, path in MANUAL_DOC_PATHS:
+        try:
+            docs = parse_local_file(path, dept_name)
+            all_docs.extend(docs)
+        except Exception as e:
+            logger.error("Failed parsing manual doc {}: {}", dept_name, e)
+
+    # 5. Parse fee PDF
     try:
         fee_docs = parse_pdf(FEE_PDF_URL, "Fees")
         all_docs.extend(fee_docs)

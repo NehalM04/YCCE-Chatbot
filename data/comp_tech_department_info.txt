@@ -1,0 +1,151 @@
+1. About Department and HOD Desk for all 3 AIDS, CT, IoT:
+The Department of Computer Technology has consistently shown remarkable progress in academic achievements, placement outcomes, and research contributions. Our innovatively designed curriculum is regularly updated to reflect evolving industry demands and stakeholder expectations, ensuring relevance and rigor.
+
+We emphasize a holistic approach to education, blending technical knowledge with the development of personal and professional skills. This balance equips our students to thrive in both corporate and research environments. Through cutting-edge pedagogical methods, students gain hands-on experience in domains highly valued by today’s industries and research organizations.
+
+Our supportive learning environment is complemented by state-of-the-art infrastructure, including the NVIDIA Centre of Excellence Lab, which is equipped with advanced hardware and software for research in Artificial Intelligence (AI), Machine Learning (ML), Deep Learning (DL), Computer Vision (CV), Internet of Things (IoT), and more.
+
+In collaboration with reputed companies, we offer a range of industry-aligned electives, providing students with a dynamic mix of core theoretical foundations and exposure to emerging technologies.
+
+students are also involved in socially relevant initiatives, promoting values of responsibility and community engagement.
+
+
+Dr. Kavita R. Singh -
+HOD, Department of Computer Technology
+
+The department proudly hosts an approved ACM Student Chapter since 2008 fostering a vibrant coding culture. We encourage students to take initiative by organizing events such as Compufest, our national-level technical fest, and to actively participate in various technical and co-curricular events at other institutions.
+
+Beyond academics, our students are also involved in socially relevant initiatives, promoting values of responsibility and community engagement.
+
+Our alumni have secured positions in prestigious companies both in India and abroad, while many pursue higher education at renowned institutions such as IITs, IISc, and IIMs. These achievements reflect the department’s dedication to its founding vision—consistently striving to surpass corporate and research expectations.
+
+Our graduates are widely recognized for their sincerity, intelligence, diligence, practical orientation, and effectiveness in diverse professional environments.
+
+The department’s growing reputation is further reinforced by the increasing number of industries eager to collaborate, whether through academic partnerships, industry projects, or campus recruitment.
+
+We warmly invite you to join us on our journey toward becoming a world-class center of excellence in education, training, and research.
+
+2. Best Practices and Trainings:
+
+Sr. No.
+Best Practices of the Department
+1
+NPTEL/SWAYAM Certification by students and Faculty :
+Students and Faculty are encouraged and guided to complete NPTEL/SWAYAM certification of courses through reward mechanism.
+2
+Shadow Teaching by fast learners to slow learners.
+Fast /Slow learners are Identified and support is provided to them for excellence.
+3
+Coding Club: 
+Codechef approved campus chapter, “Codingclub YCCE” promotes various activities for coding skill enhancement of students.
+4
+Mentor-Mentee:
+Senior faculties are allotted as Mentor to the junior faculties for knowledge sharing.
+5
+Academia- Industry/Research Organization Association:
+Association between Academia and Industry/Research Organization is strengthened through Professional Elective offering, Internships, Live Projects.
+6
+Innovative Teaching Learning Method:
+To become well known centre for pursuing computer education, various Innovative Teaching Learning methods are adopted by faculty members such as coding challenges, case study, project based learning etc.
+
+
+3. Events conducted
+Events
+Years	No. of Events Conducted under ACM	No. of Events Conducted under CTSC	Total Events Conducted
+2024-2025	11	19	30
+2023-2024	5	15	20
+2022-2023	21	22	43
+  Events 2024-2025
+Sr. No	Name of the activity	Type of Event	Date (DD-MM-YYYY)	Number of students participated
+1.	Workshop on Power BI	Technical	10-08-2024	184
+2.	Industrial Aspects of Cyber Security	Technical	18-09-2024	132
+3.	Workshop on Web technology and WordPress	Technical	27-09-2024	37
+4.	Computational Culture and Knowledge representation	Technical	27-09-2024	65
+5.	Current Trends and Technologies used in Software Industry	Technical	14-09-2024 to 26-10-2024	140
+6.	Workshop on Awareness of Apple System	Technical	07-10-2024	38
+7.	Guest lecture on Understanding New-Age Technologies: Web 3.0 and Smart Contracts	Technical	09-10-2024	32
+8.	Guest Lecture on Software Testing	Technical	20-03-2025	42
+9.	Guest Lecture on Business Intelligence	Technical	25-03-2025	34
+10.	Compufest 2K24	Technical	23-08-2024 to 24-08-2024	411
+11.	Blood Donation	Social Activity	05-08-2024	47
+12.	Nirmalya Collection	Social Activity	17-09-2024	5
+13.	Donation Drive	Social Activity	25-09-2024	18
+14.	Cleanliness Drive	Social Activity	02-10-2024	11
+15.	Next Gen Video for AI Applications in association with KC OVERSEAS education	Non- Technical	17-10-2024	110
+16.	Navigating Success: Insights from Asia’s Forty Under 40	Non- Technical	31-01-2025	44
+17.	Expert talk on Academic report and paper writing	Non- Technical	18-01-2025	128
+18.	Green Intelligence: Leveraging AI for Environmental Sustainability	Non- Technical	13-03-2025	56
+19.	Paulkhuna	Non- Technical	22-11-2024	200
+20.	TIME:CAT and MBA Preparation	Entrepreneurship	20-08-2024	40
+21.	Mentoring Session on Entrepreneurship	Entrepreneurship	21-08-2024	58
+22.	Know It All	Career Guidance	09-10-2024	90
+23.	Workshop on Dashboard Designing and Career Opportunities in Data Analytics	Career Guidance	16-10-2024	48
+24.	KC Overseas	Career Guidance	10-01-2025	30
+25.	Career opportunities after Graduation	Career Guidance	23-07-2024 and 25-07-2024	114
+26.	Career Guidance and opportunities	Career Guidance	20-08-2024	60
+27.	Profile building	Career Guidance	27-09-2024	66
+28.	Expert talk on “How industry sees an academic project during placement interview”	Career Guidance	18-01-2025	128
+29.	Global Careers in AIML webinar	Career Guidance	17-08-2024	54
+30.	Sampark	Career Guidance	22-12-2024	50
+  Events 2023-2024
+Sr. No.	Activity Name	Type of Event	Date	Beneficiaries
+1.	An International Level Technical Fest – Compufest 2K23	Technical Fest	11/10/2023 to 13/10/2023	3100
+2.	Donation Drive	Social Activity	13-01-2024	8
+3.	Nirmalya Collection	Social Activity	28-09-2023	12
+4.	Blood Donation Drive	Social Activity	19-07-2023	112
+5.	VAC on Programming and Logic Building	Skill Development	17-02-2024 to 04-05-2024	150
+6.	VAC on Core Competency Building	Skill Development	10-02-2024 to 06-05-2024	170
+7.	SDP on DevOps DI/CD PIPELINE	Skill Development	21-03-2024	138
+8.	Guest lecture on Research Methodology	Skill Development	19-03-2024	160
+9.	Profile Building and Resume Writing	Skill Development	10-10-2023	99
+10.	VAC on Networking and Cloud Computing	Skill Development	05-08-2023 to 30-9-2023	145
+11.	Profile Building and Resume Writing	Skill Development	26-09-2023	105
+12.	Profile Building and Resume Writing	Skill Development	21-09-2023	85
+13.	VAC on Entrepreneurship Development Program	Entrepreneurship	10-02-2024 to 06-05-2024	12
+14.	Journey to Entrepreneurship	Entrepreneurship	09-11-2023	105
+15.	Angel Investment /VC Funding Opportunity for Early Stage Entrepreneurs	Entrepreneurship	29-08-2023	89
+16.	SDP on Generative AI	Career Guidance	30-04-2024	35
+17.	Sampark conclave	Career Guidance	16-03-2024	43
+18.	SDP on Data Science	Career Guidance	13-03-2024	65
+19.	Lecture on Nanoscience	Career Guidance	06-02-2024	73
+20.	Importance of Subjects in GATE	Career Guidance	10-01-2024	16
+  Events 2022-2023
+Sr. No.	Activity Name	Type of Event	Date	Beneficiaries
+1.	Bootcamp on C programming	Outreach Activity	22-06-2023 to 24-06-2023	20
+2.	Break the Query” SQL Based Contest	International Level SQL Contest	27-05-2023	1329
+3.	30Hrs VAC on Power BI	Value Added Course	15-04-2023 to 21-05-2023	150
+4.	Seminar on How to plan for Start-up and legal & Ethical Steps	Seminar	16-05-23	92
+5.	An International Bootcamp on React Redefined – Progressing Towards Interactive Web Applications	International Level Bootcamp	05-05-2023 & 06-05-2023	317
+6.	Bootcamp on Website Development	Outreach Activity	28-04-2023, 29-04-2023 & 02-05-2023	73
+7.	SDP on Brush up Session on C Programming	SDP	30-04-2023	53
+8.	Bootcamp on Python Programming	Outreach Activity	17-04-2023, 18-04-2023 & 19-04-2023	98
+9.	Food Grains Donation Drive	Social Activity	12-04-2023	15
+10.	Bootcamp on C Programming	Outreach Activity	06-04-2023, 10-04-2023 & 11-04-2023	31
+11.	Stationary Kits Donation Drive	Social Activity	08-04-2023	15
+12.	Cloths Donation Drive	Social Activity	27-03-2023	10
+13.	Seminar on Graduate Admissions in the USA	Seminar	24-03-2023	149
+14.	SDP on Greedy & Dynamic Algorithm with time complexity analysis	SDP	14-03-2023	142
+15.	SDP on Calm se Kaam	SDP	08-03-2023	168
+16.	My Story – Motivational Session by Successful Entrepreneur/Start-up Founder	Seminar	15-02-2023	110
+17.	SDP on Internet of Things	SDP	13-02-2023 and 14-02-2023	37
+18.	SAMPARK Alumni Conclave	Alumni Conclave	04-02-2023	110
+19.	Seminar on MBA as a Career Option	Seminar	25-01-2023	133
+20.	National Level Coding Olympiad 1.0	National level Coding Contest	24-01-2023	277
+21.	SDP on Python for Data Science	SDP	21-1-2023 to 22-1-2023	81
+22.	Computer Literacy Program	Social Activity	07-01-2023	10
+23.	SDP on Salesforce Technology	SDP	24-12-2022	50
+24.	30 hrs. VAC on Power BI	VAC / Certification Program	30-11-2022 to 04-12-22	140
+25.	Seminar on Cloud Technology and InformationSecurity and it’s Future Opportunities	Seminar	22-11-2022	48
+26.	30 hrs. Value Added Course & Certification Program on Advancement in Techniques used for Data Science	VAC	10-09-2022 to 12-11-2022	156
+27.	Workshop on Research Methodology	Workshop	3-11-22 and 11-11-22	110
+28.	Workshop on Computer Programming and IoT for Sai Ashram Students	 Outreach Activity	31-10-2022	30
+29.	Guest Lecture on GIS	Guest lecture	20-10-2022	39
+30.	Symposium on Know-It-All	Symposium	19-10-2022	536
+31.	How to crack competitive exams by Career Launcher	Seminar	13-10-2022	72
+32.	Seminar on Higher Studies	Seminar	12-10-2022	76
+33.	Seminar on Learn the Basics in Launching Your start-up	Seminar	04-10-2022	105
+34.	Nirmalya Collection	Social Activity	09-09-2022	12
+35.	Guidance Session on Higher Studies	Seminar	05-09-2022	82
+36.	An International Level Technical Fest – Compufest 2K22	International Level Technical Fest	01-09-2022 to 03-09-2022	1112
+37.	Seminar on Intellectual Property Rights in Digital World	Seminar	22-08-2022	60
+38.	Seminar on Career Guidance	Seminar	22-08-2022	58
