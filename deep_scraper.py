@@ -24,6 +24,17 @@ DEPARTMENT_SEEDS = {
     "Industrial IoT":     "https://ycce.edu/industrial-iot/",
 }
 
+SYLLABUS_SEEDS = {
+    "Syllabus AIDS": "https://ycce.edu/wp-content/uploads/2025/07/FinaI_1-8-Sem_SoE_Syllab_2022_AIDS_2022-23-onwards.pdf",
+    "Syllabus CT":   "https://ycce.edu/wp-content/uploads/2025/07/FinaI_1-8-Sem_SoE_Syllab_2022_CT_2022-23-onwards.pdf",
+    "Syllabus CSE-IoT": "https://ycce.edu/wp-content/uploads/2025/07/FinaI_1-8-Sem_SoE_Syllab_2022_CSE_IoT_2022-23-onwards.pdf",
+}
+
+ADDITIONAL_INFO_SEEDS = {
+    "Contact Details": "https://ycce.edu/contact-us/",
+    "Event Details":   "https://ycce.edu/iro-events/",
+}
+
 FEE_PDF_URL = "https://ycce.edu/wp-content/uploads/2025/12/FRA-Fee-Structure-2025-26.pdf"
 
 BASE_DOMAIN = "ycce.edu"
@@ -276,7 +287,7 @@ def crawl_department(seed_url: str, department: str) -> list[dict]:
 def scrape_all() -> list[dict]:
     all_docs = []
 
-    # Crawl each department
+    # 1. Crawl each department
     for dept_name, seed_url in DEPARTMENT_SEEDS.items():
         try:
             docs = crawl_department(seed_url, dept_name)
@@ -284,7 +295,30 @@ def scrape_all() -> list[dict]:
         except Exception as e:
             logger.error("Failed crawling {}: {}", dept_name, e)
 
-    # Parse fee PDF
+    # 2. Parse Syllabus PDFs
+    for syllabus_name, pdf_url in SYLLABUS_SEEDS.items():
+        try:
+            docs = parse_pdf(pdf_url, syllabus_name)
+            all_docs.extend(docs)
+        except Exception as e:
+            logger.error("Failed parsing syllabus {}: {}", syllabus_name, e)
+
+    # 3. Parse Additional Info Pages (HTML)
+    for info_name, url in ADDITIONAL_INFO_SEEDS.items():
+        try:
+            logger.info("Scraping info page: {}", url)
+            resp = get_page(url)
+            if resp and "html" in resp.headers.get("Content-Type", ""):
+                soup = BeautifulSoup(resp.text, "html.parser")
+                text = extract_text_from_page(soup)
+                if text.strip():
+                    chunks = chunk_text(text, url, info_name)
+                    all_docs.extend(chunks)
+                    logger.info("  → {} chunks extracted from {}", len(chunks), info_name)
+        except Exception as e:
+            logger.error("Failed scraping info page {}: {}", info_name, e)
+
+    # 4. Parse fee PDF
     try:
         fee_docs = parse_pdf(FEE_PDF_URL, "Fees")
         all_docs.extend(fee_docs)
