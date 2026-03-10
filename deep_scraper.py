@@ -42,9 +42,9 @@ MANUAL_DOC_PATHS = [
 FEE_PDF_URL = "https://ycce.edu/wp-content/uploads/2025/12/FRA-Fee-Structure-2025-26.pdf"
 
 BASE_DOMAIN = "ycce.edu"
-WORDS_PER_CHUNK = 400
-REQUEST_DELAY = 0.5   # seconds between requests (be polite)
-MAX_PAGES_PER_DEPT = 60  # safety cap
+WORDS_PER_CHUNK = 200   # Smaller chunks for better retrieval
+REQUEST_DELAY = 0.5   # seconds between requests
+MAX_PAGES_PER_DEPT = 30  # Safety cap for noise
 
 HEADERS = {
     "User-Agent": (
@@ -86,14 +86,21 @@ def is_internal(url: str) -> bool:
 
 
 def is_scrapable(url: str) -> bool:
-    """Skip images, css, js, mailto, anchors, etc."""
+    """Skip images, css, js, mailto, etc. and ignore common junk PDFs."""
     skip_exts = (".jpg", ".jpeg", ".png", ".gif", ".svg", ".css",
                  ".js", ".ico", ".xml", ".zip", ".rar", ".mp4", ".mp3")
+    # Ignore common junk PDFs that clutter the index
+    skip_patterns = [
+        "NBA-", "AISHE", "Mandatory-Disclosure", "Nirf", 
+        "Audit", "Merit_List", "Instructions", "Press-Note"
+    ]
     parsed = urlparse(url)
     if parsed.scheme in ("mailto", "tel", "javascript"):
         return False
     path = parsed.path.lower()
     if any(path.endswith(ext) for ext in skip_exts):
+        return False
+    if any(p.lower() in path for p in skip_patterns):
         return False
     return True
 
@@ -192,26 +199,25 @@ def parse_pdf(url: str, department: str) -> list[dict]:
     if not resp:
         return []
 
-    docs = []
+    all_texts = []
     try:
         with pdfplumber.open(BytesIO(resp.content)) as pdf:
-            all_texts = []
-            for page_num, page in enumerate(pdf.pages, 1):
+            logger.info("  PDF loaded: {} pages", len(pdf.pages))
+            for page in pdf.pages:
                 # Extract raw text
                 txt = page.extract_text() or ""
                 if txt.strip():
                     all_texts.append(clean(txt))
 
-                # Extract tables
+                # Extract tables as text
                 try:
-                    for table in (page.extract_tables() or []):
-                        if not table:
-                            continue
+                    tables = page.extract_tables() or []
+                    for table in tables:
+                        if not table: continue
                         rows = []
                         for row in table:
-                            if not row:
-                                continue
-                            cells = [clean(str(c)) for c in row if c]
+                            if not row: continue
+                            cells = [clean(str(c)) for c in row if c is not None]
                             if cells:
                                 rows.append(" | ".join(cells))
                         if rows:
@@ -219,13 +225,18 @@ def parse_pdf(url: str, department: str) -> list[dict]:
                 except Exception:
                     pass
 
-            full_text = "\n\n".join(all_texts)
-            docs = chunk_text(full_text, url, department)
-            logger.info("PDF parsed: {} chunks from {}", len(docs), url)
+        full_text = "\n\n".join(all_texts)
+        if not full_text.strip():
+            logger.warning("  No text extracted from PDF: {}", url)
+            return []
+            
+        docs = chunk_text(full_text, url, department)
+        logger.info("  PDF parsed: {} chunks from {}", len(docs), url)
+        return docs
     except Exception as e:
         logger.error("PDF parse error: {}", e)
 
-    return docs
+    return []
 
 
 # ─── Local File Parser ──────────────────────────────────────────────────────────
