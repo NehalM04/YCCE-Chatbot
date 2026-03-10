@@ -1,73 +1,63 @@
 import asyncio
-import os
 from loguru import logger
-
-from app.scraper import parse_department_page
-from app.pdf_parser import parse_fee_pdf
+from deep_scraper import scrape_all
 from app.embedder import get_embedder
 from app.db import AsyncSessionLocal, insert_documents
+from sqlalchemy import text
 
 
-DEPARTMENTS = {
-    "Industrial IoT": "https://ycce.edu/industrial-iot/",
-    "AI & Data Science": "https://ycce.edu/artificial-intelligence-and-data-science/",
-    "Computer Technology": "https://ycce.edu/computer-technology/",
-}
-
-FEE_PDF = "https://ycce.edu/wp-content/uploads/2025/12/FRA-Fee-Structure-2025-26.pdf"
+async def clear_documents():
+    async with AsyncSessionLocal() as session:
+        await session.execute(text("DELETE FROM documents"))
+        await session.commit()
+        logger.info("Cleared all existing documents from DB")
 
 
 async def async_main():
-    # collect docs
-    docs = []
-    for dept_name, url in DEPARTMENTS.items():
-        try:
-            docs.extend(parse_department_page(url, dept_name))
-        except Exception:
-            logger.exception("Failed to scrape %s", url)
+    logger.info("Starting ingestion (with new links and deep scraper)...")
 
-    # PDF
-    try:
-        docs.extend(parse_fee_pdf(FEE_PDF))
-    except Exception:
-        logger.exception("Failed to parse PDF %s", FEE_PDF)
+    # Step 1: Clear old data to ensure consistency
+    await clear_documents()
 
+    # Step 2: Scrape everything using the unified scraper
+    # This includes all syllabus PDFs, manual info, and department pages
+    docs = scrape_all()
     if not docs:
-        logger.warning("No documents extracted; aborting ingest")
+        logger.error("No documents scraped. Aborting.")
         return
 
-    # embed in batches
-    embedder = get_embedder()
+    logger.info("Scraped {} total chunks. Starting embedding...", len(docs))
 
-    batch_size = 64
+    # Step 3: Embed and store in batches
+    embedder = get_embedder()
+    batch_size = 32
     inserted = 0
-    # create a session and insert with embedding
+
     async with AsyncSessionLocal() as session:
         for i in range(0, len(docs), batch_size):
             batch = docs[i : i + batch_size]
             texts = [d["content"] for d in batch]
+
             try:
-                # run embedding in thread to avoid blocking event loop
                 embeddings = await asyncio.to_thread(embedder.embed, texts)
-            except Exception:
-                logger.exception("Embedding failed for batch starting at %d", i)
+            except Exception as e:
+                logger.error("Embedding failed at batch {}: {}", i, e)
                 continue
 
-            # attach embeddings
             for d, emb in zip(batch, embeddings):
                 d["embedding"] = emb
 
             try:
                 await insert_documents(session, batch)
                 inserted += len(batch)
-            except Exception:
-                logger.exception("Failed to store batch starting at %d", i)
+                logger.info("Progress: {}/{} chunks inserted", inserted, len(docs))
+            except Exception as e:
+                logger.error("Insert failed at batch {}: {}", i, e)
 
-    logger.info("Ingestion complete. Inserted %d documents.", inserted)
+    logger.info("✅ Ingestion complete! Inserted {} documents.", inserted)
 
 
 def main():
-    logger.add(lambda msg: print(msg, end=""))
     asyncio.run(async_main())
 
 
