@@ -1,5 +1,5 @@
-1. About Department and HOD Desk for all 3 AIDS, CT, IoT:
-The Department of Computer Technology has consistently shown remarkable progress in academic achievements, placement outcomes, and research contributions. Our innovatively designed curriculum is regularly updated to reflect evolving industry demands and stakeholder expectations, ensuring relevance and rigor.
+1. About Department and HOD Desk for all 3 (AIDS, CT, IoT):
+The Department of Computer Technology (CT) has consistently shown remarkable progress in academic achievements, placement outcomes, and research contributions. Our innovatively designed curriculum is regularly updated to reflect evolving industry demands and stakeholder expectations, ensuring relevance and rigor.
 
 We emphasize a holistic approach to education, blending technical knowledge with the development of personal and professional skills. This balance equips our students to thrive in both corporate and research environments. Through cutting-edge pedagogical methods, students gain hands-on experience in domains highly valued by today’s industries and research organizations.
 
@@ -11,7 +11,7 @@ students are also involved in socially relevant initiatives, promoting values of
 
 
 Dr. Kavita R. Singh -
-HOD, Department of Computer Technology
+HOD, Department of Computer Technology (CT)
 
 The department proudly hosts an approved ACM Student Chapter since 2008 fostering a vibrant coding culture. We encourage students to take initiative by organizing events such as Compufest, our national-level technical fest, and to actively participate in various technical and co-curricular events at other institutions.
 

@@ -25,24 +25,13 @@ groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 class ChatRequest(BaseModel):
     question: str
 
-@app.on_event("startup")
-async def startup_event():
-    # Only import here to avoid circular dependencies if any
-    from ingest import async_main as run_ingestion
-    import asyncio
-    import logging
-    
-    # Run ingestion in the background so the server can start immediately
-    logging.info("Triggering automated ingestion in the background...")
-    asyncio.create_task(run_ingestion())
-
 @app.get("/")
 def get_ui():
     return FileResponse("chatbot_ui.html")
 
 @app.post("/chat")
 def chat(request: ChatRequest):
-    results = search_similar(request.question, top_k=15)
+    results = search_similar(request.question, top_k=20)
 
     if not results:
         return {"answer": "I couldn't find relevant information about that in my knowledge base. Please try rephrasing your question.", "sources": []}

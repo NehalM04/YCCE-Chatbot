@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def search_similar(question: str, top_k: int = 6):
+def search_similar(question: str, top_k: int = 20):
     embedder = get_embedder()
     query_embedding = embedder.embed([question])[0]
 
