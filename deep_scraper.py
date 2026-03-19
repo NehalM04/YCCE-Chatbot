@@ -37,6 +37,7 @@ ADDITIONAL_INFO_SEEDS = {
 
 MANUAL_DOC_PATHS = [
     ("Computer Technology Info", "data/comp_tech_department_info.txt"),
+    ("Fees Structure", "data/fees_structure.txt"),
 ]
 
 FEE_PDF_URL = "https://ycce.edu/wp-content/uploads/2025/12/FRA-Fee-Structure-2025-26.pdf"
