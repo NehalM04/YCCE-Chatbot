@@ -1,4 +1,4 @@
-# YCCE Assistant — AI-Powered College Information Chatbot
+# ASK YCCE — AI-Powered College Chatbot
 
 An AI-powered information assistant built for **Yeshwantrao Chavan College of Engineering (YCCE), Nagpur**. The chatbot uses Retrieval-Augmented Generation (RAG) to provide accurate, context-aware answers to questions about departments, faculty, academic programs, syllabus, fee structures, and institutional information.
 
@@ -52,8 +52,6 @@ The application follows a Retrieval-Augmented Generation (RAG) architecture with
 
 ### System Architecture
 
-\`\`\`mermaid
-flowchart TD
     A[YCCE Websites and PDF Documents]
     A --> B[Web Scraper and PDF Parser]
     B --> C[Text Cleaning and Chunking]
@@ -70,7 +68,6 @@ flowchart TD
     K --> G
     G --> F
     F --> U
-\`\`\`
 
 ## Technology Stack
 
@@ -92,36 +89,38 @@ flowchart TD
 
 ## Project Structure
 
-\`\`\`text
+```text
 YCCE-Chatbot/
 │
 ├── app/
 │   ├── __init__.py
-│   ├── db.py                 # Database connection and operations
-│   ├── embedder.py           # Sentence Transformers embedding model
-│   ├── models.py             # Database models
-│   ├── pdf_parser.py         # PDF extraction and processing
-│   ├── retrieval.py          # Semantic similarity search
-│   └── scraper.py            # Web scraping utilities
+│   ├── db.py                  # Database connection and operations
+│   ├── embedder.py            # Sentence Transformers embedding model
+│   ├── models.py              # Database models
+│   ├── pdf_parser.py          # PDF extraction and processing
+│   ├── retrieval.py           # Semantic similarity search
+│   └── scraper.py             # Web scraping utilities
 │
 ├── data/
 │   ├── comp_tech_department_info.txt
 │   └── fees_structure.txt
 │
 ├── docker/
-│   └── init.sql              # Database initialization and pgvector setup
+│   └── init.sql               # Database and pgvector initialization
 │
-├── chatbot_ui.html           # Frontend chatbot interface
-├── main.py                  # FastAPI application
-├── deep_scraper.py          # Deep website crawler and PDF scraper
-├── deep_ingest.py           # Knowledge base ingestion pipeline
-├── ingest.py                # Ingestion entry point
-├── requirements.txt         # Python dependencies
-├── docker-compose.yml       # PostgreSQL + pgvector configuration
+├── chatbot_ui.html            # Frontend chatbot interface
+├── main.py                   # FastAPI application
+├── deep_scraper.py            # Deep website crawler and PDF scraper
+├── deep_ingest.py             # Knowledge base ingestion pipeline
+├── ingest.py                  # Ingestion entry point
+├── requirements.txt           # Python dependencies
+├── docker-compose.yml         # PostgreSQL + pgvector configuration
 └── README.md
-\`\`\`
-
+```
 ## Getting Started
+
+<img width="913" height="757" alt="image" src="https://github.com/user-attachments/assets/7fb6e854-3110-48dd-9a00-74443c6297ba" />
+
 
 ### Prerequisites
 
@@ -132,116 +131,14 @@ Make sure you have the following installed:
 - Git
 - Groq API Key
 
-### 1. Clone the Repository
-
-\`\`\`bash
-git clone https://github.com/NehalM04/YCCE-Chatbot.git
-cd YCCE-Chatbot
-\`\`\`
-
-### 2. Create a Virtual Environment
-
-**Windows:**
-
-\`\`\`bash
-python -m venv .venv
-.venv\\Scripts\\activate
-\`\`\`
-
-**Linux / macOS:**
-
-\`\`\`bash
-python3 -m venv .venv
-source .venv/bin/activate
-\`\`\`
-
-### 3. Install Dependencies
-
-\`\`\`bash
-pip install -r requirements.txt
-\`\`\`
-
-### 4. Start PostgreSQL with pgvector
-
-\`\`\`bash
-docker compose up -d db
-\`\`\`
-
-This starts the PostgreSQL database with the pgvector extension enabled.
-
-### 5. Configure Environment Variables
-
-Create a `.env` file in the project root.
-
-\`\`\`env
-DATABASE_URL=postgresql+asyncpg://postgres:YOUR_DB_PASSWORD@localhost:5432/chatbot
-GROQ_API_KEY=your_groq_api_key
-\`\`\`
-
-Replace the placeholders with your actual database credentials and Groq API key.
-
-### 6. Ingest the Knowledge Base
-
-Run the following command:
-
-\`\`\`bash
-python deep_ingest.py
-\`\`\`
-
-This process:
-
-- Scrapes configured YCCE webpages.
-- Extracts information from PDFs.
-- Processes local department documents.
-- Generates vector embeddings.
-- Stores the processed information in PostgreSQL.
-
-**Note:** The current ingestion script clears existing document records before re-ingestion.
-
-### 7. Start the Application
-
-Run the FastAPI server:
-
-\`\`\`bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-\`\`\`
-
-Open your browser and visit:
-
-**http://localhost:8000**
-
-Your YCCE Assistant chatbot is now ready to use.
-
----
-
+1. **Install dependencies:** `pip install -r requirements.txt`
+2. **Start database:** `docker compose up -d db`
+3. **Configure environment:** Add `DATABASE_URL` and `GROQ_API_KEY` to `.env`.
+4. **Ingest data:** `python deep_ingest.py`
+5. **Start server:** `uvicorn main:app --reload --port 8000`
+6. **Access application:** Open `http://localhost:8000` in your browser.
+   
 ## API Reference
-
-### GET /
-
-Serves the chatbot frontend.
-
-### POST /chat
-
-Accepts a user question and returns an AI-generated answer with source URLs.
-
-**Request:**
-
-\`\`\`json
-{
-  "question": "Who is the HOD of AI and Data Science?"
-}
-\`\`\`
-
-**Response:**
-
-\`\`\`json
-{
-  "answer": "The answer generated using retrieved institutional information.",
-  "sources": [
-    "https://ycce.edu/artificial-intelligence-and-data-science/"
-  ]
-}
-\`\`\`
 
 Interactive API documentation:
 
